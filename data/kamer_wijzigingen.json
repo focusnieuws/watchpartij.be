@@ -1,0 +1,155 @@
+{
+  "_uitleg": "Handmatige aanvullingen op de cv's van de Kamer. Gecontroleerd tegen Wikipedia op 6 november 2026 (zie projectoverzicht).",
+  "legislaturen": {
+    "54": {
+      "van": "2014-06-19",
+      "tot": "2019-05-26"
+    },
+    "55": {
+      "van": "2019-06-20",
+      "tot": "2024-06-09"
+    },
+    "56": {
+      "van": "2024-07-09",
+      "tot": null
+    }
+  },
+  "taalgroep_brussel_groen": {
+    "_uitleg": "Leden van de fractie Ecolo-Groen uit Brussel die voor Groen zetelen (Nederlandse taalgroep). De cv van Tinne Van der Straeten (leg. 55) vermeldt ten onrechte Ecolo.",
+    "01226": "Van der Straeten Tinne"
+  },
+  "fractiewissels": [
+    {
+      "key": "06840",
+      "naam": "Vuye Hendrik",
+      "legislatuur": 54,
+      "periodes": [
+        {
+          "van": "2014-06-19",
+          "partij": "nva",
+          "fractie": "N-VA"
+        },
+        {
+          "van": "2016-09-22",
+          "partij": null,
+          "fractie": "onafhankelijk"
+        },
+        {
+          "van": "2016-10-27",
+          "partij": "vuyewouters",
+          "fractie": "Vuye&Wouters"
+        }
+      ]
+    },
+    {
+      "key": "06401",
+      "naam": "Wouters Veerle",
+      "legislatuur": 54,
+      "periodes": [
+        {
+          "van": "2014-06-19",
+          "partij": "nva",
+          "fractie": "N-VA"
+        },
+        {
+          "van": "2016-09-22",
+          "partij": null,
+          "fractie": "onafhankelijk"
+        },
+        {
+          "van": "2016-10-27",
+          "partij": "vuyewouters",
+          "fractie": "Vuye&Wouters"
+        }
+      ]
+    },
+    {
+      "key": "06022",
+      "naam": "Yüksel Veli",
+      "legislatuur": 54,
+      "periodes": [
+        {
+          "van": "2014-06-19",
+          "partij": "cdv",
+          "fractie": "CD&V"
+        },
+        {
+          "van": "2019-03-14",
+          "partij": null,
+          "fractie": "onafhankelijk"
+        }
+      ]
+    },
+    {
+      "key": "06645",
+      "naam": "Kir Emir",
+      "legislatuur": 55,
+      "periodes": [
+        {
+          "van": "2019-06-20",
+          "partij": "ps",
+          "fractie": "PS"
+        },
+        {
+          "van": "2020-01-23",
+          "partij": null,
+          "fractie": "onafhankelijk"
+        }
+      ]
+    },
+    {
+      "key": "00954",
+      "naam": "Dedecker Jean-Marie",
+      "legislatuur": 55,
+      "periodes": [
+        {
+          "van": "2019-06-20",
+          "partij": null,
+          "fractie": "onafhankelijk"
+        }
+      ]
+    },
+    {
+      "key": "00954",
+      "naam": "Dedecker Jean-Marie",
+      "legislatuur": 56,
+      "open_punt": "Steven beslist of Dedecker in deze periode voor N-VA telt (voorstel: ja). Tot dan: onafhankelijk.",
+      "periodes": [
+        {
+          "van": "2024-07-09",
+          "partij": null,
+          "fractie": "N-VA"
+        },
+        {
+          "van": "2025-02-02",
+          "partij": null,
+          "fractie": "onafhankelijk"
+        }
+      ]
+    },
+    {
+      "key": "07122",
+      "naam": "De Maegd Michel",
+      "legislatuur": 56,
+      "periodes": [
+        {
+          "van": "2024-07-09",
+          "partij": "mr",
+          "fractie": "MR"
+        },
+        {
+          "van": "2026-01-07",
+          "partij": "lesengages",
+          "fractie": "Les Engagés"
+        }
+      ]
+    }
+  ],
+  "partij_zonder_fractie": {
+    "_uitleg": "Leden van een partij zonder erkende fractie waarvan de cv de partij niet vermeldt. Zij tellen wel voor hun partij.",
+    "07100": {
+      "naam": "De Smet François",
+      "partij": "defi"
+    }
+  }
+}
