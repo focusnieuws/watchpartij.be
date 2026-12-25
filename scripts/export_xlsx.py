@@ -72,7 +72,52 @@ def vlaams(con):
     print("Geschreven:", pad, len(st), "eindstemmingen")
 
 
+PARTIJEN_KAMER = ["nva", "vb", "mr", "ps", "pvda", "lesengages", "vooruit", "cdv", "groen", "ecolo", "anders",
+                  "defi", "vuyewouters", "pp"]
+
+
+def kamer(con):
+    wb = Workbook()
+    wb.remove(wb.active)
+    houding = {}
+    for sid, pid, stem, n in con.execute(
+            "SELECT s.stemming_id, s.partij_id, s.stem, count(*) FROM stem s JOIN stemming t ON t.id=s.stemming_id "
+            "WHERE t.parlement='kamer' AND s.partij_id IS NOT NULL GROUP BY 1,2,3"):
+        houding.setdefault(sid, {}).setdefault(pid, {})[stem] = n
+    rijen, controle = [], []
+    for (sid, datum, leg, doc, soort, titel, aang, v, t, o, url, bron) in con.execute(
+            "SELECT id, datum, legislatuur, documentnummer, soort, titel, aangenomen, aantal_voor, aantal_tegen,"
+            " aantal_onthouding, tekst_url, bron_url FROM stemming WHERE parlement='kamer' ORDER BY datum, id"):
+        n = con.execute("SELECT count(*) FROM stem WHERE stemming_id=?", (sid,)).fetchone()[0]
+        volledig = "ja" if n == v + t + o else ("geen namen" if n == 0 else f"{n} van {v + t + o}")
+        per = []
+        for pid in PARTIJEN_KAMER:
+            h = houding.get(sid, {}).get(pid)
+            if not h:
+                per.append("")
+            elif len(h) == 1:
+                per.append(next(iter(h)))
+            else:
+                per.append("verdeeld: " + ", ".join(f"{k} {x}" for k, x in sorted(h.items())))
+        rij = (datum, int(leg), doc, soort, titel, "aangenomen" if aang else "verworpen", v, t, o, volledig,
+               *per, url or "", bron, sid)
+        rijen.append(rij)
+        if volledig != "ja":
+            controle.append((datum, int(leg), doc, titel, v, t, o, volledig, bron, sid))
+    kop = (["Datum", "Legislatuur", "Document", "Soort", "Titel", "Uitslag", "Voor", "Tegen", "Onthouding",
+            "Namen volledig"] + [partijnaam(con, p, "2026-12-01") if p not in ("vuyewouters", "pp") else
+                                 {"vuyewouters": "Vuye&Wouters", "pp": "PP"}[p] for p in PARTIJEN_KAMER]
+           + ["Aangenomen tekst", "Verslag", "Id"])
+    blad(wb, "Eindstemmingen", kop, rijen)
+    blad(wb, "Te controleren", ["Datum", "Legislatuur", "Document", "Titel", "Voor", "Tegen", "Onthouding",
+                                "Namen", "Verslag", "Id"], controle)
+    pad = os.path.join(ROOT, "exports", "kamer_eindstemmingen_2014-2026.xlsx")
+    wb.save(pad)
+    print("Geschreven:", pad, len(rijen), "eindstemmingen")
+
+
 if __name__ == "__main__":
     c = connect()
     kamerleden(c)
     vlaams(c)
+    kamer(c)
