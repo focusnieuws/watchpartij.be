@@ -8,8 +8,12 @@ Uitvoer: tabellen stemming en stem (parlement = 'kamer'); een verslag in
 
 Eindstemming = een naamstemming waarna "Bijgevolg neemt de Kamer het wetsontwerp /
 wetsvoorstel / ontwerp of voorstel van bijzondere wet / ... aan" volgt, bij een
-agendapunt dat over een wet gaat. Stemmingen over amendementen, artikelen, moties,
-resoluties en de agenda vallen weg.
+agendapunt dat over een wet gaat. Ook het voorstel van een commissie om een wetsvoorstel
+te verwerpen telt mee, als aparte soort "Voorstel tot verwerping" (minder belangrijk).
+Let op: daar betekent een stem "voor" een stem vóór de verwerping, dus tegen het
+wetsvoorstel; de stemmen worden opgeslagen zoals ze zijn uitgebracht, "aangenomen" = de
+verwerping is aangenomen. Stemmingen over amendementen, artikelen, moties, resoluties en
+de agenda vallen weg.
 Gebruik: python scripts/kamer/import_stemmingen.py [legislatuur ...]
 """
 import collections

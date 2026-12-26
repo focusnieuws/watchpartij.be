@@ -39,6 +39,10 @@ TOTALEN = re.compile(r"\A\s*(?:Ja\s+(\d+)\s+Oui\s+Nee\s+(\d+)\s+Non\s+Onthouding
 TOTALEN_TAAL = re.compile(
     r"\A\s*(F|N|Tot\.?)\s+(F|N|Tot\.?)\s+(F|N|Tot\.?)\s+(?:Oui|Ja)\s+(\d+)\s+(\d+)\s+(\d+)\s+(?:Ja|Oui)\s+"
     r"(?:Non|Nee)\s+(\d+)\s+(\d+)\s+(\d+)\s+(?:Nee|Non)\s+(?:Abstentions|Onthoudingen)\s+(\d+)\s+(\d+)\s+(\d+)")
+# Voorstel van een commissie om een wetsvoorstel te verwerpen (minder belangrijk, aparte soort).
+VERWERPING = re.compile(r"(?m)^[ \t]*(?:\d{1,3}[ \t]*\n?[ \t]*)?Voorstel\s+tot\s+verwerping\b")
+VERWORPEN_WET = re.compile(r"\bvan\s+(?:het|de)\s+(?:w\s?etsvoorstel|w\s?etsontwerp|wetsvoorstellen|voorstel\s+van\s+bijzondere\s+wet|"
+                           r"voorstel\s+tot\s+herziening)", re.I)
 UITSLAG = re.compile(r"Bijgevolg\s+(neemt de Kamer|verwerpt de Kamer|is|zijn)\s+(.{0,160}?)(?:\.|$)", re.S)
 
 
@@ -102,6 +106,18 @@ def stemmingen(t):
             in_segment = tm.start() >= vorige or "geannuleerd" in t[vorige:m.start()]
         else:
             in_segment = False
+        if uitslag and "verwerping" in uitslag:
+            # alleen als het agendapunt zelf een voorstel tot verwerping van een wet(svoorstel) is
+            soort = titel = doc = None
+            in_segment = False
+            vorige = markers[i - 1].end() if i else 0
+            vw = list(VERWERPING.finditer(t, vorige, m.start()))
+            if vw:
+                rest = t[vw[-1].start():vw[-1].start() + 3000]
+                d = DOCNR.search(rest)
+                if d and VERWORPEN_WET.search(rest[:d.start()]):
+                    soort, doc, in_segment = "Voorstel tot verwerping", d.group(1), True
+                    titel = re.sub(r"^\d{1,3}\s+", "", plat(rest[:d.start()]))
         aangenomen_doc = None
         if u:
             d2 = DOCNR.search(na[u.end():u.end() + 200])

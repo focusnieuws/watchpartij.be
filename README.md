@@ -51,9 +51,13 @@ Vereist: Python 3.10+, `openpyxl`, `pdftotext` (poppler-utils).
 
 - Vlaams Parlement 2024–2029: 156 eindstemmingen over decreten, 17.409 stemmen, 133 leden.
 - Kamer: 388 leden, 551 periodes (lid × legislatuur × partij), legislaturen 54–56.
-- Kamer, eindstemmingen over wetten van november 2014 tot 17 december 2026: 2.328 (legislatuur 54: 1.023,
-  55: 971, 56: 334), met 309.483 stemmen per lid. Bij 2.299 eindstemmingen (98,8 %) klopt het aantal namen
-  precies met de uitslag; de andere staan in `exports/kamer_eindstemmingen_2014-2026.xlsx`, blad "Te controleren".
+- Kamer, eindstemmingen van november 2014 tot 17 december 2026: 2.422 (legislatuur 54: 1.047, 55: 1.021,
+  56: 354), met 321.845 stemmen per lid. Bij 2.391 eindstemmingen (98,7 %) klopt het aantal namen precies met
+  de uitslag; de andere staan in `exports/kamer_eindstemmingen_2014-2026.xlsx`, blad "Te controleren".
 - Eindstemming = naamstemming waarna de Kamer een wetsontwerp, wetsvoorstel, (ontwerp of voorstel van)
-  bijzondere wet, naturalisatiewet of herziening van de Grondwet aanneemt of verwerpt. Resoluties, moties,
-  voorstellen tot verwerping, het Reglement van de Kamer en verklaringen tot herziening vallen weg.
+  bijzondere wet, naturalisatiewet of herziening van de Grondwet aanneemt of verwerpt.
+- Ook mee, als aparte, minder belangrijke soort "Voorstel tot verwerping" (102): het voorstel van een commissie
+  om een wetsvoorstel te verwerpen. Een stem "voor" is daar een stem vóór de verwerping, dus tegen het
+  wetsvoorstel. De stemmen staan in de databank zoals ze zijn uitgebracht.
+- Vallen weg: resoluties en voorstellen tot verwerping ervan, moties, het Reglement van de Kamer,
+  onderzoekscommissies, verwerping van naturalisatiedossiers en verklaringen tot herziening.
