@@ -1,0 +1,56 @@
+# AI-samenvattingen en thema's per wet en decreet (Claude Haiku, Message Batches API).
+# Vereist het geheim ANTHROPIC_API_KEY (Settings > Secrets and variables > Actions).
+# Handmatig te starten via het tabblad Actions > Samenvattingen > Run workflow:
+#   stap "start"   : teksten ophalen en de batch versturen (± 15-30 minuten)
+#   stap "ophalen" : resultaten in de databank zetten zodra de batch klaar is (meestal binnen een paar uur)
+name: Samenvattingen
+
+on:
+  workflow_dispatch:
+    inputs:
+      stap:
+        description: "start of ophalen"
+        required: true
+        default: "start"
+        type: choice
+        options: [start, ophalen]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: databank
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Benodigdheden
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          pip install -q anthropic openpyxl
+      - name: Teksten ophalen en batch starten
+        if: inputs.stap == 'start'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python scripts/ai/samenvattingen.py teksten
+          python scripts/ai/samenvattingen.py start
+      - name: Resultaten ophalen
+        if: inputs.stap == 'ophalen'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/ai/samenvattingen.py ophalen
+      - name: Opslaan in de repository
+        run: |
+          git config user.name "watchpartij-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "Samenvattingen: stap ${{ inputs.stap }}"
+          git push

@@ -24,6 +24,9 @@ projectnotities (projectoverzicht, aandachtsscore, kiesbeloften).
 | `scripts/kamer/verslag.py` | Leest stemmingen, uitslagen, agendapunten en naamstemmingen uit een verslag |
 | `scripts/kamer/import_stemmingen.py` | Eindstemmingen over wetten in de Kamer, met de stem van elk lid |
 | `scripts/kamer/import_dossiers.py` | Status van het dossier, datum van de wet en Belgisch Staatsblad (fiche op dekamer.be) |
+| `data/themas.json` | Gemeenschappelijke themalijst (concept, ter controle) |
+| `scripts/ai/samenvattingen.py` | AI-samenvatting en thema's per wet en decreet (Claude Haiku, Batch API) |
+| `.github/workflows/samenvattingen.yml` | Start de samenvattingen op GitHub (geheim `ANTHROPIC_API_KEY` nodig) |
 | `data/kamer_naamvarianten.json` | Namen in de naamstemmingen die afwijken van de ledenlijst |
 | `scripts/export_xlsx.py` | Excel-overzichten |
 

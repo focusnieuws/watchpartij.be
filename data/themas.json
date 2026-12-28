@@ -1,0 +1,207 @@
+{
+  "_uitleg": "Gemeenschappelijke themalijst voor Kamer en Vlaams Parlement. CONCEPT (28 december 2026): ter controle bij Steven in de Sheet 'Watchpartij themalijst'. vp = thema's van het Vlaams Parlement die erin opgaan.",
+  "themas": [
+    {
+      "code": "begroting",
+      "naam": "Begroting en overheidsfinanciën",
+      "omschrijving": "Begrotingen, algemene rekeningen, rijksschuld, Rekenhof, financiering van overheden",
+      "vp": [
+        "Begroting",
+        "Financiën"
+      ]
+    },
+    {
+      "code": "belastingen",
+      "naam": "Belastingen",
+      "omschrijving": "Inkomstenbelasting, btw, accijnzen, vennootschapsbelasting, fiscale fraude",
+      "vp": []
+    },
+    {
+      "code": "economie",
+      "naam": "Economie, ondernemen en consumenten",
+      "omschrijving": "Bedrijven, zelfstandigen, banken, handel, prijzen, consumentenbescherming, toerisme",
+      "vp": [
+        "Economie",
+        "Internationaal ondernemen",
+        "Toerisme",
+        "Sociale economie"
+      ]
+    },
+    {
+      "code": "werk",
+      "naam": "Werk",
+      "omschrijving": "Arbeidsrecht, lonen, werkloosheid, tijdskrediet, activering, arbeidsmarkt",
+      "vp": [
+        "Werk"
+      ]
+    },
+    {
+      "code": "sociale_zekerheid",
+      "naam": "Pensioenen en sociale zekerheid",
+      "omschrijving": "Pensioenen, uitkeringen, kinderbijslag, ziekte- en invaliditeitsverzekering",
+      "vp": []
+    },
+    {
+      "code": "gezondheid",
+      "naam": "Gezondheid",
+      "omschrijving": "Ziekenhuizen, geneesmiddelen, zorgberoepen, preventie, pandemie",
+      "vp": [
+        "Gezondheid"
+      ]
+    },
+    {
+      "code": "welzijn",
+      "naam": "Welzijn, gezin en armoede",
+      "omschrijving": "Kinderopvang, jeugdhulp, ouderenzorg, armoede, personen met een handicap",
+      "vp": [
+        "Welzijn en Gezin",
+        "Armoedebeleid",
+        "Jeugdbeleid"
+      ]
+    },
+    {
+      "code": "onderwijs",
+      "naam": "Onderwijs en wetenschap",
+      "omschrijving": "Scholen, hoger onderwijs, leerkrachten, onderzoek en innovatie",
+      "vp": [
+        "Onderwijs en Vorming",
+        "Wetenschap en Innovatie"
+      ]
+    },
+    {
+      "code": "justitie",
+      "naam": "Justitie",
+      "omschrijving": "Strafrecht, burgerlijk recht, rechtbanken, gevangenissen, familierecht",
+      "vp": [
+        "Justitie en Handhaving"
+      ]
+    },
+    {
+      "code": "veiligheid",
+      "naam": "Politie, veiligheid en terrorisme",
+      "omschrijving": "Politie, inlichtingendiensten, terrorisme, radicalisering, crisisbeheer",
+      "vp": [
+        "Radicalisering"
+      ]
+    },
+    {
+      "code": "defensie",
+      "naam": "Defensie",
+      "omschrijving": "Leger, militaire aankopen, buitenlandse operaties, wapenhandel",
+      "vp": [
+        "Wapenhandel"
+      ]
+    },
+    {
+      "code": "migratie",
+      "naam": "Migratie, asiel en integratie",
+      "omschrijving": "Vreemdelingenwet, asiel, gezinshereniging, nationaliteit, naturalisaties, inburgering",
+      "vp": [
+        "Integratie en Inburgering"
+      ]
+    },
+    {
+      "code": "buitenland",
+      "naam": "Buitenland, Europa en verdragen",
+      "omschrijving": "Internationale verdragen, Europese Unie, ontwikkelingssamenwerking, Oekraïne",
+      "vp": [
+        "Buitenlands beleid",
+        "Europese instellingen",
+        "Ontwikkelingssamenwerking",
+        "Oekraïnecrisis"
+      ]
+    },
+    {
+      "code": "energie",
+      "naam": "Energie",
+      "omschrijving": "Elektriciteit, gas, kernenergie, energieprijzen, hernieuwbare energie",
+      "vp": [
+        "Energie"
+      ]
+    },
+    {
+      "code": "klimaat_milieu",
+      "naam": "Klimaat, natuur en milieu",
+      "omschrijving": "Klimaatbeleid, natuur, milieuvergunningen, afval, water",
+      "vp": [
+        "Natuur en Milieu",
+        "Klimaatbeleid"
+      ]
+    },
+    {
+      "code": "landbouw",
+      "naam": "Landbouw, visserij en dierenwelzijn",
+      "omschrijving": "Landbouw, voedselveiligheid, visserij, jacht, dierenwelzijn",
+      "vp": [
+        "Landbouw",
+        "Visserij",
+        "Dierenwelzijn"
+      ]
+    },
+    {
+      "code": "mobiliteit",
+      "naam": "Mobiliteit en verkeer",
+      "omschrijving": "Wegen, openbaar vervoer, spoor, luchtvaart, verkeersveiligheid",
+      "vp": [
+        "Mobiliteit en Verkeer",
+        "Openbare werken"
+      ]
+    },
+    {
+      "code": "wonen",
+      "naam": "Wonen en ruimtelijke ordening",
+      "omschrijving": "Huur, woningbouw, ruimtelijke planning, vergunningen, erfgoed",
+      "vp": [
+        "Wonen",
+        "Ruimtelijke ordening",
+        "Onroerend erfgoed"
+      ]
+    },
+    {
+      "code": "cultuur_media",
+      "naam": "Cultuur, media, jeugd en sport",
+      "omschrijving": "Kunsten, media en VRT, sport, vrije tijd",
+      "vp": [
+        "Cultuur",
+        "Media",
+        "Sport"
+      ]
+    },
+    {
+      "code": "bestuur",
+      "naam": "Bestuur, overheid en verkiezingen",
+      "omschrijving": "Werking van de overheid, ambtenaren, lokale besturen, verkiezingen, partijfinanciering, Brussel",
+      "vp": [
+        "Lokale overheden en Binnenlands bestuur",
+        "Vlaamse administratie",
+        "Vlaamse Regering",
+        "Vlaams Parlement",
+        "Brussel en de Vlaamse Rand"
+      ]
+    },
+    {
+      "code": "staatshervorming",
+      "naam": "Staatshervorming en Grondwet",
+      "omschrijving": "Bevoegdheidsverdeling, bijzondere wetten, herzieningen van de Grondwet",
+      "vp": [
+        "Staatshervorming en Verhoudingen binnen de Belgische federale staat"
+      ]
+    },
+    {
+      "code": "digitaal",
+      "naam": "Digitalisering en privacy",
+      "omschrijving": "Digitale overheid, gegevensbescherming, telecom, cyberveiligheid",
+      "vp": [
+        "Digitale samenleving"
+      ]
+    },
+    {
+      "code": "gelijke_kansen",
+      "naam": "Gelijke kansen en discriminatie",
+      "omschrijving": "Discriminatie, gendergelijkheid, racisme, toegankelijkheid",
+      "vp": [
+        "Gelijke kansen"
+      ]
+    }
+  ]
+}
