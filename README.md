@@ -49,7 +49,8 @@ Vereist: Python 3.10+, `openpyxl`, `pdftotext` (poppler-utils).
 
 ## Stand (25 december 2026)
 
-- Vlaams Parlement 2024–2029: 156 eindstemmingen over decreten, 17.409 stemmen, 133 leden.
+- Vlaams Parlement 2014–2026: 1.263 eindstemmingen over decreten (2014–2019: 542, 2019–2024: 557, 2024–2029: 164 tot
+  17 december 2026), 133.725 stemmen. Bij elke stemming klopt het aantal stemmen per lid met de totalen.
 - Kamer: 388 leden, 551 periodes (lid × legislatuur × partij), legislaturen 54–56.
 - Kamer, eindstemmingen van november 2014 tot 17 december 2026: 2.422 (legislatuur 54: 1.047, 55: 1.021,
   56: 354), met 321.845 stemmen per lid. Bij 2.391 eindstemmingen (98,7 %) klopt het aantal namen precies met

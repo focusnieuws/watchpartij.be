@@ -1,27 +1,193 @@
 {
   "_uitleg": "Doorlopende partijen met hun naam per periode. 'van' inclusief, 'tot' exclusief. Data gecontroleerd op 6 november 2026 (zie projectoverzicht).",
   "partijen": [
-    {"id": "nva",        "taal": "nl", "namen": [{"naam": "N-VA", "van": "2001-10-13"}]},
-    {"id": "vb",         "taal": "nl", "namen": [{"naam": "Vlaams Belang", "van": "2004-11-14"}]},
-    {"id": "vooruit",    "taal": "nl", "namen": [{"naam": "sp.a", "van": "2001-01-01", "tot": "2021-03-21"}, {"naam": "Vooruit", "van": "2021-03-21"}]},
-    {"id": "cdv",        "taal": "nl", "namen": [{"naam": "CD&V", "van": "2001-09-29"}]},
-    {"id": "anders",     "taal": "nl", "namen": [{"naam": "Open Vld", "van": "2007-11-01", "tot": "2026-01-19"}, {"naam": "Anders", "van": "2026-01-19"}]},
-    {"id": "groen",      "taal": "nl", "namen": [{"naam": "Groen", "van": "2012-01-01"}]},
-    {"id": "pvda",       "taal": "nl", "namen": [{"naam": "PVDA", "van": "1979-01-01"}]},
-    {"id": "tfa",        "taal": "nl", "namen": [{"naam": "Team Fouad Ahidar", "van": "2024-01-01"}]},
-    {"id": "ps",         "taal": "fr", "namen": [{"naam": "PS", "van": "1978-01-01"}]},
-    {"id": "mr",         "taal": "fr", "namen": [{"naam": "MR", "van": "2002-03-24"}]},
-    {"id": "ecolo",      "taal": "fr", "namen": [{"naam": "Ecolo", "van": "1980-01-01"}]},
-    {"id": "lesengages", "taal": "fr", "namen": [{"naam": "cdH", "van": "2002-05-18", "tot": "2022-03-12"}, {"naam": "Les Engagés", "van": "2022-03-12"}]},
-    {"id": "defi",       "taal": "fr", "namen": [{"naam": "FDF", "van": "1964-01-01", "tot": "2015-11-13"}, {"naam": "DéFI", "van": "2015-11-13"}]},
-    {"id": "pp",         "taal": "fr", "namen": [{"naam": "Parti Populaire", "van": "2009-01-01"}]},
-    {"id": "vuyewouters","taal": "nl", "namen": [{"naam": "Vuye&Wouters", "van": "2016-10-27"}]}
+    {
+      "id": "nva",
+      "taal": "nl",
+      "namen": [
+        {
+          "naam": "N-VA",
+          "van": "2001-10-13"
+        }
+      ]
+    },
+    {
+      "id": "vb",
+      "taal": "nl",
+      "namen": [
+        {
+          "naam": "Vlaams Belang",
+          "van": "2004-11-14"
+        }
+      ]
+    },
+    {
+      "id": "vooruit",
+      "taal": "nl",
+      "namen": [
+        {
+          "naam": "sp.a",
+          "van": "2001-01-01",
+          "tot": "2021-03-21"
+        },
+        {
+          "naam": "Vooruit",
+          "van": "2021-03-21"
+        }
+      ]
+    },
+    {
+      "id": "cdv",
+      "taal": "nl",
+      "namen": [
+        {
+          "naam": "CD&V",
+          "van": "2001-09-29"
+        }
+      ]
+    },
+    {
+      "id": "anders",
+      "taal": "nl",
+      "namen": [
+        {
+          "naam": "Open Vld",
+          "van": "2007-11-01",
+          "tot": "2026-01-19"
+        },
+        {
+          "naam": "Anders",
+          "van": "2026-01-19"
+        }
+      ]
+    },
+    {
+      "id": "groen",
+      "taal": "nl",
+      "namen": [
+        {
+          "naam": "Groen",
+          "van": "2012-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pvda",
+      "taal": "nl",
+      "namen": [
+        {
+          "naam": "PVDA",
+          "van": "1979-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tfa",
+      "taal": "nl",
+      "namen": [
+        {
+          "naam": "Team Fouad Ahidar",
+          "van": "2024-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ps",
+      "taal": "fr",
+      "namen": [
+        {
+          "naam": "PS",
+          "van": "1978-01-01"
+        }
+      ]
+    },
+    {
+      "id": "mr",
+      "taal": "fr",
+      "namen": [
+        {
+          "naam": "MR",
+          "van": "2002-03-24"
+        }
+      ]
+    },
+    {
+      "id": "ecolo",
+      "taal": "fr",
+      "namen": [
+        {
+          "naam": "Ecolo",
+          "van": "1980-01-01"
+        }
+      ]
+    },
+    {
+      "id": "lesengages",
+      "taal": "fr",
+      "namen": [
+        {
+          "naam": "cdH",
+          "van": "2002-05-18",
+          "tot": "2022-03-12"
+        },
+        {
+          "naam": "Les Engagés",
+          "van": "2022-03-12"
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "taal": "fr",
+      "namen": [
+        {
+          "naam": "FDF",
+          "van": "1964-01-01",
+          "tot": "2015-11-13"
+        },
+        {
+          "naam": "DéFI",
+          "van": "2015-11-13"
+        }
+      ]
+    },
+    {
+      "id": "pp",
+      "taal": "fr",
+      "namen": [
+        {
+          "naam": "Parti Populaire",
+          "van": "2009-01-01"
+        }
+      ]
+    },
+    {
+      "id": "vuyewouters",
+      "taal": "nl",
+      "namen": [
+        {
+          "naam": "Vuye&Wouters",
+          "van": "2016-10-27"
+        }
+      ]
+    }
   ],
   "fractie_vlaams": {
     "_uitleg": "Fractienaam zoals de API van het Vlaams Parlement ze geeft (altijd de huidige naam) -> partij. null = telt voor geen partij.",
-    "N-VA": "nva", "Vlaams Belang": "vb", "Vooruit": "vooruit", "sp.a": "vooruit",
-    "cd&v": "cdv", "CD&V": "cdv", "Anders.": "anders", "Open Vld": "anders",
-    "Groen": "groen", "PVDA": "pvda", "Team Fouad Ahidar": "tfa",
-    "Onafhankelijke": null
+    "N-VA": "nva",
+    "Vlaams Belang": "vb",
+    "Vooruit": "vooruit",
+    "sp.a": "vooruit",
+    "cd&v": "cdv",
+    "CD&V": "cdv",
+    "Anders.": "anders",
+    "Open Vld": "anders",
+    "Groen": "groen",
+    "PVDA": "pvda",
+    "Team Fouad Ahidar": "tfa",
+    "Onafhankelijke": null,
+    "sp·a": "vooruit",
+    "UF": null,
+    "_uitleg_UF": "UF (Union des Francophones): Franstalige lijst in het Vlaams Parlement, geen partij in de partijenlijst; telt voor geen partij."
   }
 }

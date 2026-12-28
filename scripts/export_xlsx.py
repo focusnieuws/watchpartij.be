@@ -56,10 +56,10 @@ def vlaams(con):
     wb = Workbook()
     wb.remove(wb.active)
     st = con.execute(
-        "SELECT datum, documentnummer, soort, titel, materie, CASE aangenomen WHEN 1 THEN 'aangenomen' ELSE 'verworpen' END,"
+        "SELECT datum, legislatuur, documentnummer, soort, titel, materie, CASE aangenomen WHEN 1 THEN 'aangenomen' ELSE 'verworpen' END,"
         " aantal_voor, aantal_tegen, aantal_onthouding, staatsblad_datum, tekst_url FROM stemming"
         " WHERE parlement='vlaams' ORDER BY datum, documentnummer").fetchall()
-    blad(wb, "Eindstemmingen", ["Datum", "Document", "Soort", "Titel", "Materie", "Uitslag", "Voor", "Tegen",
+    blad(wb, "Eindstemmingen", ["Datum", "Legislatuur", "Document", "Soort", "Titel", "Materie", "Uitslag", "Voor", "Tegen",
                                 "Onthouding", "Staatsblad", "Tekst"], st)
     pp = []
     for pid, voor, tegen, ont in con.execute(
@@ -67,7 +67,7 @@ def vlaams(con):
             " FROM stem s JOIN stemming t ON t.id=s.stemming_id WHERE t.parlement='vlaams' GROUP BY 1 ORDER BY 2 DESC"):
         pp.append((pid, voor, tegen, ont, voor + tegen + ont))
     blad(wb, "Stemmen per partij", ["Partij", "Voor", "Tegen", "Onthouding", "Totaal"], pp)
-    pad = os.path.join(ROOT, "exports", "vlaams_parlement_2024-2029.xlsx")
+    pad = os.path.join(ROOT, "exports", "vlaams_parlement_2014-2026.xlsx")
     wb.save(pad)
     print("Geschreven:", pad, len(st), "eindstemmingen")
 
