@@ -55,8 +55,8 @@ Vereist: Python 3.10+, `openpyxl`, `pdftotext` (poppler-utils).
   17 december 2026), 133.725 stemmen. Bij elke stemming klopt het aantal stemmen per lid met de totalen.
 - Kamer: 388 leden, 551 periodes (lid × legislatuur × partij), legislaturen 54–56.
 - Kamer, eindstemmingen van november 2014 tot 17 december 2026: 2.422 (legislatuur 54: 1.047, 55: 1.021,
-  56: 354), met 321.845 stemmen per lid. Bij 2.391 eindstemmingen (98,7 %) klopt het aantal namen precies met
-  de uitslag; de andere staan in `exports/kamer_eindstemmingen_2014-2026.xlsx`, blad "Te controleren".
+  56: 354), met 323.655 stemmen per lid. Bij 2.404 eindstemmingen (99,3 %) klopt het aantal namen precies met
+  de uitslag (soms via de tweede pdf-versie ipNNNx.pdf of een naamstemming met een verschoven nummer); de andere staan in `exports/kamer_eindstemmingen_2014-2026.xlsx`, blad "Te controleren".
 - Status en Staatsblad (fiche van het dossier op dekamer.be): 2.191 van de 2.317 aangenomen wetten hebben een datum
   in het Belgisch Staatsblad. De andere zijn vooral instemmingswetten met verdragen (worden vaak pas na de
   bekrachtiging gepubliceerd) en recente wetten. De link gaat naar de inhoudstafel van het Staatsblad van die dag.

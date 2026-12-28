@@ -107,18 +107,26 @@ def lengtes(ns):
     return tuple(len(ns.get(x, (0, []))[1]) for x in ("voor", "tegen", "onthouding"))
 
 
-def elders(ns, namen, tot, waar, log):
-    """Past de naamlijst met hetzelfde nummer niet bij de uitslag, maar is er in hetzelfde verslag
-    precies één andere naamstemming met exact die aantallen, dan nemen we die (de nummering in
-    het verslag en in de bijlage loopt soms uiteen)."""
+def elders(ns, namen, tot, waar, log, nr=None):
+    """Past de naamlijst met hetzelfde nummer niet bij de uitslag, dan zoeken we in hetzelfde verslag
+    de naamstemming met exact die aantallen die het dichtst bij dat nummer ligt (de nummering in het
+    verslag en in de bijlage loopt soms een of twee nummers uiteen). Bij gelijke afstand: niets."""
     if lengtes(ns) == tuple(tot):
         return ns
     kand = [k for k, x in namen.items() if lengtes(x) == tuple(tot)]
-    if len(kand) == 1:
-        log.append(f"{waar}: naamlijst past niet bij de uitslag; naamstemming {kand[0]} heeft exact "
-                   f"dezelfde aantallen en is gebruikt")
-        return namen[kand[0]]
-    return ns
+    if not kand:
+        return ns
+    if nr is not None:
+        kand.sort(key=lambda k: abs(k - nr))
+        if len(kand) > 1 and abs(kand[0] - nr) == abs(kand[1] - nr):
+            return ns
+        if abs(kand[0] - nr) > 3:
+            return ns
+    elif len(kand) != 1:
+        return ns
+    log.append(f"{waar}: naamlijst past niet bij de uitslag; naamstemming {kand[0]} heeft exact "
+               f"dezelfde aantallen en is gebruikt")
+    return namen[kand[0]]
 
 
 def main():
@@ -151,6 +159,7 @@ def main():
             else:
                 namen = verslag.namen_html(t, lambda x: norm(x) in idx)
             gezien = collections.Counter()
+            alt = None
             for s in alle:
                 u = s["uitslag"] or ""
                 if not EIND.match(u):
@@ -174,12 +183,20 @@ def main():
                      tekst_url(leg, s["aangenomen_doc"]),
                      f"https://www.dekamer.be/doc/PCRI/html/{leg}/ip{n:03d}x.html"))
                 n_eind += 1
-                ns = namen.get(s["nr"])
+                ns = namen.get(s["nr"]) or {}
+                ns = elders(ns, namen, tot, f"{leg}/{n} stemming {s['nr']}", log, s["nr"])
                 if not ns:
                     log.append(f"{leg}/{n} stemming {s['nr']}: geen naamlijst")
                     continue
+                if lengtes(ns) != tuple(tot) and verslag.naamstemmingen_in_pdf(leg, n):
+                    if alt is None:
+                        alt = verslag.namen_pdf(leg, n, "x") or {}
+                    ns2 = elders(alt.get(s["nr"]) or {}, alt, tot, f"{leg}/{n} stemming {s['nr']} (ip{n:03d}x.pdf)",
+                                 log, s["nr"])
+                    if lengtes(ns2) == tuple(tot):
+                        ns = ns2
                 ns = herschik(ns, tot, f"{leg}/{n} stemming {s['nr']}", log)
-                ns = elders(ns, namen, tot, f"{leg}/{n} stemming {s['nr']}", log)
+                ns = elders(ns, namen, tot, f"{leg}/{n} stemming {s['nr']}", log, s["nr"])
                 for stem, verwacht in zip(("voor", "tegen", "onthouding"), tot):
                     aantal, lijst = ns.get(stem, (0, []))
                     if len(lijst) > verwacht:

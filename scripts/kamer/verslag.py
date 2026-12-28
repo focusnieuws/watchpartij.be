@@ -145,7 +145,7 @@ def _namen(regels):
     return [plat(x) for x in tekst.split(",") if plat(x)]
 
 
-KOP_HTML = re.compile(r"Naamstemming(?:\s*-\s*Vote nominatif)?\s*:\s*(\d+)")
+KOP_HTML = re.compile(r"Naamstemming(?:\s*-\s*Vote\s+nominatif)?\s*:\s*(\d+)")
 SOORT_HTML = re.compile(r"\n(Ja|Nee|Onthoudingen|Oui|Non|Abstentions)\n(\d+)\n(?:Oui|Non|Abstentions|Ja|Nee|Onthoudingen)(?=\n)")
 NAAM_SOORT = {"Ja": "voor", "Nee": "tegen", "Onthoudingen": "onthouding",
               "Oui": "voor", "Non": "tegen", "Abstentions": "onthouding"}
@@ -177,9 +177,9 @@ def namen_html(t, is_naam):
     return uit
 
 
-PDF_KOP = re.compile(r"^Vote nominatif - Naamstemming:\s*(\d+)\s*$")
+PDF_KOP = re.compile(r"^(?:Vote nominatif - Naamstemming|Naamstemming - Vote nominatif):\s*(\d+)\s*$")
 PDF_INLINE = re.compile(r"(KAMER|CHAMBRE)-\d+E\s+ZITTING.*?L\S{1,3}GISLATURE|\d{2}/\d{2}/\d{4}\s+CRIV\s+\d+\s+PLEN\s+\d+|CRIV\s+\d+\s+PLEN\s+\d+\s+\d{2}/\d{2}/\d{4}")
-PDF_SOORT = re.compile(r"^(Oui|Non|Abstentions)\s+(\d+)\s+(Ja|Nee|Onthoudingen)\s*$")
+PDF_SOORT = re.compile(r"^(Oui|Non|Abstentions|Ja|Nee|Onthoudingen)\s+(\d+)\s+(Ja|Nee|Onthoudingen|Oui|Non|Abstentions)\s*$")
 PDF_RUIS = [re.compile(p) for p in (
     r"^\d{2}/\d{2}/\d{4}\s+CRIV\b", r"^CRIV\s+\d+\s+PLEN\b.*\d{2}/\d{2}/\d{4}\s*$",
     r"^KAMER-.*GISLATURE\s*$", r"^\d{1,4}\s*$", r"^DETAIL VAN DE NAAMSTEMMINGEN",
@@ -194,8 +194,19 @@ def pdf_tekst(pad):
         return f.read()
 
 
-def namen_pdf(leg, n):
-    pad = os.path.join(CACHE, "kamer", "pcri_pdf", str(leg), f"ip{n:03d}.pdf")
+def namen_pdf(leg, n, variant=""):
+    """variant "x": de pdf ipNNNx.pdf, die soms naamstemmingen bevat die in ipNNN.pdf ontbreken."""
+    if variant:
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        from common import fetch
+        try:
+            fetch(f"https://www.dekamer.be/doc/PCRI/pdf/{leg}/ip{n:03d}{variant}.pdf",
+                  f"kamer/pcri_pdf_extra/{leg}/ip{n:03d}{variant}.pdf")
+        except RuntimeError:
+            return None
+        pad = os.path.join(CACHE, "kamer", "pcri_pdf_extra", str(leg), f"ip{n:03d}{variant}.pdf")
+    else:
+        pad = os.path.join(CACHE, "kamer", "pcri_pdf", str(leg), f"ip{n:03d}.pdf")
     if not os.path.exists(pad):
         return None
     regels = pdf_tekst(pad).replace("\f", "\n").split("\n")
