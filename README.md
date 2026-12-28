@@ -23,6 +23,7 @@ projectnotities (projectoverzicht, aandachtsscore, kiesbeloften).
 | `scripts/kamer/download_verslagen.py` | Integrale verslagen van de Kamer ophalen (HTML, en pdf waar de naamstemmingen in een bijlage staan) |
 | `scripts/kamer/verslag.py` | Leest stemmingen, uitslagen, agendapunten en naamstemmingen uit een verslag |
 | `scripts/kamer/import_stemmingen.py` | Eindstemmingen over wetten in de Kamer, met de stem van elk lid |
+| `scripts/kamer/import_dossiers.py` | Status van het dossier, datum van de wet en Belgisch Staatsblad (fiche op dekamer.be) |
 | `data/kamer_naamvarianten.json` | Namen in de naamstemmingen die afwijken van de ledenlijst |
 | `scripts/export_xlsx.py` | Excel-overzichten |
 
@@ -37,6 +38,7 @@ python3 scripts/kamer/build_leden.py
 python3 scripts/kamer/toets_namen.py 47 999        # legislatuur 56, HTML-verslagen
 python3 scripts/kamer/download_verslagen.py 54 55 56
 python3 scripts/kamer/import_stemmingen.py 54 55 56 # verslag in exports/kamer_controle.txt
+python3 scripts/kamer/import_dossiers.py 54 55 56
 python3 scripts/export_xlsx.py
 ```
 
@@ -55,6 +57,9 @@ Vereist: Python 3.10+, `openpyxl`, `pdftotext` (poppler-utils).
 - Kamer, eindstemmingen van november 2014 tot 17 december 2026: 2.422 (legislatuur 54: 1.047, 55: 1.021,
   56: 354), met 321.845 stemmen per lid. Bij 2.391 eindstemmingen (98,7 %) klopt het aantal namen precies met
   de uitslag; de andere staan in `exports/kamer_eindstemmingen_2014-2026.xlsx`, blad "Te controleren".
+- Status en Staatsblad (fiche van het dossier op dekamer.be): 2.191 van de 2.317 aangenomen wetten hebben een datum
+  in het Belgisch Staatsblad. De andere zijn vooral instemmingswetten met verdragen (worden vaak pas na de
+  bekrachtiging gepubliceerd) en recente wetten. De link gaat naar de inhoudstafel van het Staatsblad van die dag.
 - Eindstemming = naamstemming waarna de Kamer een wetsontwerp, wetsvoorstel, (ontwerp of voorstel van)
   bijzondere wet, naturalisatiewet of herziening van de Grondwet aanneemt of verwerpt.
 - Ook mee, als aparte, minder belangrijke soort "Voorstel tot verwerping" (102): het voorstel van een commissie

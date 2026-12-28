@@ -85,9 +85,10 @@ def kamer(con):
             "WHERE t.parlement='kamer' AND s.partij_id IS NOT NULL GROUP BY 1,2,3"):
         houding.setdefault(sid, {}).setdefault(pid, {})[stem] = n
     rijen, controle = [], []
-    for (sid, datum, leg, doc, soort, titel, aang, v, t, o, url, bron) in con.execute(
+    for (sid, datum, leg, doc, soort, titel, aang, v, t, o, url, bron, status, wet, sb) in con.execute(
             "SELECT id, datum, legislatuur, documentnummer, soort, titel, aangenomen, aantal_voor, aantal_tegen,"
-            " aantal_onthouding, tekst_url, bron_url FROM stemming WHERE parlement='kamer' ORDER BY datum, id"):
+            " aantal_onthouding, tekst_url, bron_url, status, wet_datum, staatsblad_datum FROM stemming"
+            " WHERE parlement='kamer' ORDER BY datum, id"):
         n = con.execute("SELECT count(*) FROM stem WHERE stemming_id=?", (sid,)).fetchone()[0]
         volledig = "ja" if n == v + t + o else ("geen namen" if n == 0 else f"{n} van {v + t + o}")
         per = []
@@ -100,14 +101,14 @@ def kamer(con):
             else:
                 per.append("verdeeld: " + ", ".join(f"{k} {x}" for k, x in sorted(h.items())))
         rij = (datum, int(leg), doc, soort, titel, "aangenomen" if aang else "verworpen", v, t, o, volledig,
-               *per, url or "", bron, sid)
+               *per, (status or "").title(), wet or "", sb or "", url or "", bron, sid)
         rijen.append(rij)
         if volledig != "ja":
             controle.append((datum, int(leg), doc, titel, v, t, o, volledig, bron, sid))
     kop = (["Datum", "Legislatuur", "Document", "Soort", "Titel", "Uitslag", "Voor", "Tegen", "Onthouding",
             "Namen volledig"] + [partijnaam(con, p, "2026-12-01") if p not in ("vuyewouters", "pp") else
                                  {"vuyewouters": "Vuye&Wouters", "pp": "PP"}[p] for p in PARTIJEN_KAMER]
-           + ["Aangenomen tekst", "Verslag", "Id"])
+           + ["Status dossier", "Datum wet", "Staatsblad", "Aangenomen tekst", "Verslag", "Id"])
     blad(wb, "Eindstemmingen", kop, rijen)
     blad(wb, "Te controleren", ["Datum", "Legislatuur", "Document", "Titel", "Voor", "Tegen", "Onthouding",
                                 "Namen", "Verslag", "Id"], controle)
