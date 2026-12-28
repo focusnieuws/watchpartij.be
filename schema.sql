@@ -56,10 +56,10 @@ CREATE TABLE IF NOT EXISTS stemming (
     staatsblad_datum TEXT,
     staatsblad_numac TEXT,
     staatsblad_url  TEXT,
-    procedure       TEXT,   -- Kamer: artikel Grondwet (bv. 74 monocamerale procedure)
-    wet_datum       TEXT,   -- Kamer: datum van de wet
     tekst_url       TEXT,
-    bron_url        TEXT
+    bron_url        TEXT,
+    procedure       TEXT,   -- Kamer: artikel Grondwet (bv. 74 monocamerale procedure)
+    wet_datum       TEXT    -- Kamer: datum van de wet
 );
 
 CREATE TABLE IF NOT EXISTS stemming_thema (

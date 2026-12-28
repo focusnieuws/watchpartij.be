@@ -69,7 +69,9 @@ def import_legislatuur(con, leg_id, fractie_map):
         con.execute("DELETE FROM stem WHERE stemming_id = ?", (sid,))
         con.execute("DELETE FROM stemming_thema WHERE stemming_id = ?", (sid,))
         con.execute(
-            "INSERT OR REPLACE INTO stemming VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            "INSERT OR REPLACE INTO stemming(id, parlement, legislatuur, datum, soort, documentnummer, titel, materie, "
+            "aangenomen, aantal_voor, aantal_tegen, aantal_onthouding, status, staatsblad_datum, staatsblad_numac, "
+            "staatsblad_url, tekst_url, bron_url) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (sid, "vlaams", naam, datum, d["objecttype"]["naam"],
              f"{d.get('nummer')} ({d.get('zittingsjaar')})", d.get("titel"),
              s.get("materie"), int(bool(s.get("aangenomen"))),
